@@ -1,0 +1,151 @@
+states:
+  AL:
+    fips: "01"
+    sde_name: Alabama
+  AK:
+    fips: "02"
+    sde_name: Alaska
+  AZ:
+    fips: "04"
+    sde_name: Arizona
+  AR:
+    fips: "05"
+    sde_name: Arkansas
+  CA:
+    fips: "06"
+    sde_name: California
+  CO:
+    fips: "08"
+    sde_name: Colorado
+  CT:
+    fips: "09"
+    sde_name: Connecticut
+  DE:
+    fips: "10"
+    sde_name: Delaware
+  FL:
+    fips: "12"
+    sde_name: Florida
+  GA:
+    fips: "13"
+    sde_name: Georgia
+  HI:
+    fips: "15"
+    sde_name: Hawaii
+  ID:
+    fips: "16"
+    sde_name: Idaho
+  IL:
+    fips: "17"
+    sde_name: Illinois
+  IN:
+    fips: "18"
+    sde_name: Indiana
+  IA:
+    fips: "19"
+    sde_name: Iowa
+  KS:
+    fips: "20"
+    sde_name: Kansas
+  KY:
+    fips: "21"
+    sde_name: Kentucky
+  LA:
+    fips: "22"
+    sde_name: Louisiana
+  ME:
+    fips: "23"
+    sde_name: Maine
+  MD:
+    fips: "24"
+    sde_name: Maryland
+  MA:
+    fips: "25"
+    sde_name: Massachusetts
+  MI:
+    fips: "26"
+    sde_name: Michigan
+  MN:
+    fips: "27"
+    sde_name: Minnesota
+  MS:
+    fips: "28"
+    sde_name: Mississippi
+  MO:
+    fips: "29"
+    sde_name: Missouri
+  MT:
+    fips: "30"
+    sde_name: Montana
+  NE:
+    fips: "31"
+    sde_name: Nebraska
+  NV:
+    fips: "32"
+    sde_name: Nevada
+  NH:
+    fips: "33"
+    sde_name: New_Hampshire
+  NJ:
+    fips: "34"
+    sde_name: New_Jersey
+  NM:
+    fips: "35"
+    sde_name: New_Mexico
+  NY:
+    fips: "36"
+    sde_name: New_York
+  NC:
+    fips: "37"
+    sde_name: North_Carolina
+  ND:
+    fips: "38"
+    sde_name: North_Dakota
+  OH:
+    fips: "39"
+    sde_name: Ohio
+  OK:
+    fips: "40"
+    sde_name: Oklahoma
+  OR:
+    fips: "41"
+    sde_name: Oregon
+  PA:
+    fips: "42"
+    sde_name: Pennsylvania
+  RI:
+    fips: "44"
+    sde_name: Rhode_Island
+  SC:
+    fips: "45"
+    sde_name: South_Carolina
+  SD:
+    fips: "46"
+    sde_name: South_Dakota
+  TN:
+    fips: "47"
+    sde_name: Tennessee
+  TX:
+    fips: "48"
+    sde_name: Texas
+  UT:
+    fips: "49"
+    sde_name: Utah
+  VT:
+    fips: "50"
+    sde_name: Vermont
+  VA:
+    fips: "51"
+    sde_name: Virginia
+  WA:
+    fips: "53"
+    sde_name: Washington
+  WV:
+    fips: "54"
+    sde_name: West_Virginia
+  WI:
+    fips: "55"
+    sde_name: Wisconsin
+  WY:
+    fips: "56"
+    sde_name: Wyoming

@@ -1,0 +1,3 @@
+# arcpy is bundled with ArcGIS Pro and is not pip-installable
+python-dotenv>=1.0.0
+pyyaml>=6.0
