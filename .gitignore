@@ -4,4 +4,11 @@ __pycache__/
 *.pyc
 .venv/
 
+
+
+# OS / editor junk
+.DS_Store
+.vscode/
+.idea/
+
 .gdb/
