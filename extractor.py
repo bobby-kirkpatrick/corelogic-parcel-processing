@@ -18,6 +18,8 @@ states that were fully extracted before a failure occurred.
 import logging
 import os
 import shutil
+import zipfile
+import zlib
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from checkpoint import STEP_EXTRACTED
@@ -92,6 +94,12 @@ class CountyExtractor:
                     future.result()
                 except ExtractionError:
                     failures.append(state)
+                except Exception as exc:
+                    # Catch anything not already wrapped in ExtractionError
+                    # (e.g. an unexpected RuntimeError) so one state's failure
+                    # does not abort the remaining futures.
+                    logger.error("%s: unexpected extraction error: %s", state, exc)
+                    failures.append(state)
 
         if failures:
             raise ExtractionError(
@@ -134,23 +142,37 @@ class CountyExtractor:
             else:
                 os.mkdir(temp_state_folder)
 
-                matched = 0
+                matched   = 0
+                bad_files = 0
                 for filename in os.listdir(self._ctx.raw_data_location):
-                    if filename[3:5] == fips:
-                        shutil.unpack_archive(
-                            os.path.join(self._ctx.raw_data_location, filename),
-                            temp_state_folder,
-                        )
+                    if filename[3:5] != fips:
+                        continue
+                    archive_path = os.path.join(self._ctx.raw_data_location, filename)
+                    try:
+                        shutil.unpack_archive(archive_path, temp_state_folder)
                         matched += 1
+                    except (zlib.error, zipfile.BadZipFile, shutil.ReadError, OSError) as exc:
+                        # Log and skip corrupted / unreadable archives so the
+                        # rest of the state's counties can still be extracted.
+                        logger.warning(
+                            "%s: skipping corrupted archive %s — %s: %s",
+                            state, filename, type(exc).__name__, exc,
+                        )
+                        bad_files += 1
 
-                if matched == 0:
+                if matched == 0 and bad_files == 0:
                     logger.warning("%s: no county archives matched FIPS '%s'", state, fips)
                 else:
-                    logger.info("%s: extracted %d county archive(s)", state, matched)
+                    logger.info(
+                        "%s: extracted %d county archive(s)%s",
+                        state,
+                        matched,
+                        f" ({bad_files} corrupted archive(s) skipped)" if bad_files else "",
+                    )
 
             if self._ctx.checkpoint:
                 self._ctx.checkpoint.mark_done(STEP_EXTRACTED, state)
 
-        except (OSError, shutil.ReadError) as e:
+        except OSError as e:
             logger.error("Extraction failed for %s (FIPS %s): %s", state, fips, e)
             raise ExtractionError(f"Failed to extract counties for {state}") from e
