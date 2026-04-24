@@ -15,6 +15,7 @@ Usage::
 
     python main.py [--states STATE ...] [--workers N] [--dry-run] [--log-level LEVEL]
 """
+from __future__ import annotations
 
 import argparse
 import logging

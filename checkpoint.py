@@ -29,6 +29,7 @@ records progress, keeping the string values in one authoritative place.
 To restart a run from scratch, delete the checkpoint file or remove the
 relevant state entry from it.
 """
+from __future__ import annotations
 
 import json
 import logging

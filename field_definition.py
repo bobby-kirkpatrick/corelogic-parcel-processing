@@ -12,6 +12,7 @@ Usage example::
     f = FieldDefinition('mail_addr', 'TEXT', length=50)
     arcpy.management.AddFields(path, [f.to_list()])
 """
+from __future__ import annotations
 
 from dataclasses import dataclass
 

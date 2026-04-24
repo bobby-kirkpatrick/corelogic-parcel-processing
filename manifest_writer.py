@@ -93,17 +93,30 @@ class ManifestWriter:
     def _load_manifest(self) -> dict:
         """Load the existing manifest from disk, or return an empty dict.
 
+        An empty or whitespace-only file is treated the same as a missing file
+        and returns ``{}``.  This handles the case where the manifest was
+        created (e.g. by a previous partial run) but never populated.
+
         Returns:
-            The parsed manifest dict, or ``{}`` if the file does not yet exist.
+            The parsed manifest dict, or ``{}`` if the file does not exist or
+            is empty.
 
         Raises:
-            json.JSONDecodeError: If the file exists but contains invalid JSON.
+            json.JSONDecodeError: If the file exists, is non-empty, but
+                contains invalid JSON.
         """
         try:
             with open(self._ctx.parcel_manifest, 'r') as f:
-                return json.load(f)
+                content = f.read()
         except FileNotFoundError:
             return {}
+
+        if not content.strip():
+            logger.debug("Manifest file is empty, starting fresh")
+            return {}
+
+        try:
+            return json.loads(content)
         except json.JSONDecodeError as e:
             logger.error("Manifest file contains invalid JSON: %s", e)
             raise
